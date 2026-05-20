@@ -1,0 +1,19 @@
+{
+  "name": "post-session",
+  "description": "Update Jira with session progress after the agent session ends",
+  "on": "post-session",
+  "steps": [
+    {
+      "name": "Summarise session work",
+      "command": "Summarise what was accomplished in this session in 2-3 sentences."
+    },
+    {
+      "name": "Post to Jira",
+      "command": "Use the jira-connector skill to post the session summary as a comment on the active Jira story. If no story key is known, skip this step."
+    },
+    {
+      "name": "Transition Jira status",
+      "command": "If implementation is complete and tests are passing, use the jira-connector skill to transition the Jira story to 'In Review'. Otherwise transition to 'In Progress'."
+    }
+  ]
+}

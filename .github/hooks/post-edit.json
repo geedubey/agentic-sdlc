@@ -1,0 +1,20 @@
+{
+  "name": "post-edit",
+  "description": "Run code analysis after any file edit in backend/ or frontend/",
+  "on": "post-edit",
+  "filter": ["backend/**/*.py", "frontend/**/*.ts"],
+  "steps": [
+    {
+      "name": "Backend lint",
+      "command": "If the edited file is in backend/, run: cd backend && uv run ruff check app/ --quiet. Report any errors found."
+    },
+    {
+      "name": "Frontend type check",
+      "command": "If the edited file is in frontend/, run: cd frontend && npx tsc --noEmit. Report any type errors found."
+    },
+    {
+      "name": "Security check",
+      "command": "If the edited file is in backend/, run: cd backend && uv run bandit -r app/ -ll --quiet. Flag any HIGH severity findings immediately."
+    }
+  ]
+}

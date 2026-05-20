@@ -1,0 +1,19 @@
+{
+  "name": "pre-edit",
+  "description": "Load relevant SDLC context before any file edit",
+  "on": "pre-edit",
+  "steps": [
+    {
+      "name": "Load requirements context",
+      "command": "Load docs/requirements.md if it exists and keep it in context for this editing session."
+    },
+    {
+      "name": "Load architecture context",
+      "command": "Load docs/architecture.md if it exists and keep it in context for this editing session."
+    },
+    {
+      "name": "Load implementation plan",
+      "command": "Load docs/impl-plan.md if it exists to guide which tasks are in scope for this edit."
+    }
+  ]
+}
